@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eco Enzyme – Fermentasi Alami</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --green-primary:   #2E7D32;
+  --green-secondary: #4CAF50;
+  --green-light:     #C8E6C9;
+  --green-xlight:    #E8F5E9;
+  --white:           #FFFFFF;
+  --gray-light:      #F5F7FA;
+  --gray-mid:        #E0E0E0;
+  --gray-text:       #616161;
+  --orange-accent:   #FFB74D;
+  --orange-dark:     #F57C00;
+  --text-dark:       #1B2B1C;
+  --text-body:       #374137;
+  --shadow-sm:       0 2px 8px rgba(46,125,50,.10);
+  --shadow-md:       0 6px 24px rgba(46,125,50,.14);
+  --shadow-lg:       0 16px 48px rgba(46,125,50,.18);
+  --radius-sm:       .75rem;
+  --radius-md:       1.25rem;
+  --radius-lg:       2rem;
+  --sidebar-w:       260px;
+  --header-h:        64px;
+  --nav-h:           68px;
+  --transition:      .3s cubic-bezier(.4,0,.2,1);
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-body:       'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--gray-light);
+  color: var(--text-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ============================================================
+   APP SHELL
+============================================================ */
+.app-shell { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  display: none;
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: linear-gradient(170deg, var(--green-primary) 0%, #1B5E20 100%);
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  padding: 0 0 2rem;
+  box-shadow: 4px 0 24px rgba(0,0,0,.15);
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.sidebar-logo-icon {
+  width: 2.5rem; height: 2.5rem;
+  background: var(--orange-accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.sidebar-logo-text { color: #fff; }
+.sidebar-logo-text strong { display: block; font-size: 1rem; letter-spacing: .5px; font-family: var(--font-display); }
+.sidebar-logo-text span { font-size: .72rem; opacity: .7; }
+.sidebar-nav { padding: 1rem 0; flex: 1; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: .85rem;
+  padding: .8rem 1.5rem;
+  color: rgba(255,255,255,.78);
+  font-size: .9rem;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  color: #fff;
+  background: rgba(255,255,255,.10);
+  border-left-color: var(--orange-accent);
+}
+.sidebar-nav a .nav-icon { font-size: 1.1rem; width: 1.4rem; text-align: center; }
+.sidebar-badge {
+  background: rgba(255,255,255,.10);
+  border-radius: var(--radius-sm);
+  padding: .75rem 1rem;
+  margin: 0 1rem;
+  color: rgba(255,255,255,.75);
+  font-size: .78rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* MAIN CONTENT AREA */
+.main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* STICKY HEADER */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--header-h);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(46,125,50,.12);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  box-shadow: var(--shadow-sm);
+}
+.header-brand {
+  display: flex; align-items: center; gap: .6rem;
+  font-weight: 700; color: var(--green-primary);
+  font-size: 1.05rem; font-family: var(--font-display);
+}
+.header-brand-icon {
+  width: 2rem; height: 2rem;
+  background: linear-gradient(135deg, var(--green-secondary), var(--green-primary));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: #fff;
+}
+.header-actions { display: flex; align-items: center; gap: .5rem; }
+.header-chip {
+  background: var(--green-xlight); color: var(--green-primary);
+  font-size: .75rem; font-weight: 600;
+  padding: .3rem .8rem; border-radius: 2rem;
+  border: 1px solid var(--green-light);
+}
+.header-chip.orange {
+  background: #FFF3E0; color: var(--orange-dark); border-color: #FFE0B2;
+}
+/* page title in header */
+.header-page-title {
+  font-size: .85rem; font-weight: 600; color: var(--gray-text);
+  display: none;
+}
+
+/* PAGE WRAPPER */
+.page-container {
+  flex: 1;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem);
+  padding-bottom: calc(var(--nav-h) + 1.5rem);
+  overflow-y: auto;
+  min-height: 0;
+  animation: pageIn .35s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Pages */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================================
+   BOTTOM NAV
+============================================================ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+  height: var(--nav-h);
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--gray-mid);
+  display: flex; align-items: center;
+  justify-content: space-around;
+  padding: 0 .5rem;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: .2rem; padding: .5rem .8rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  cursor: pointer; min-width: 3.5rem;
+  color: var(--gray-text);
+  background: none; border: none; font-family: var(--font-body);
+}
+.nav-item.active { color: var(--green-primary); background: var(--green-xlight); }
+.nav-item:hover { color: var(--green-primary); }
+.nav-icon-wrap { font-size: 1.3rem; line-height: 1; }
+.nav-label { font-size: .6rem; font-weight: 600; letter-spacing: .3px; }
+
+/* ============================================================
+   SECTION HEADER (reusable)
+============================================================ */
+.section-header { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.section-header .eyebrow {
+  display: inline-block;
+  background: var(--green-xlight); color: var(--green-primary);
+  font-size: .75rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: .3rem 1rem; border-radius: 2rem;
+  margin-bottom: .6rem;
+}
+.section-header h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-family: var(--font-display); color: var(--text-dark); line-height: 1.2;
+}
+.section-header p { color: var(--gray-text); margin-top: .4rem; font-size: .95rem; line-height: 1.6; }
+
+/* ============================================================
+   PAGE: BERANDA (HOME)
+============================================================ */
+.home-hero {
+  background: linear-gradient(145deg, #0a3d0f 0%, #1B5E20 40%, #2E7D32 70%, #388E3C 100%);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.home-hero::before {
+  content: '';
+  position: absolute;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(76,175,80,.25), transparent 70%);
+  top: -80px; right: -80px; pointer-events: none;
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(255,183,77,.15), transparent 70%);
+  bottom: -60px; left: -60px; pointer-events: none;
+}
+.home-hero-logo {
+  width: clamp(64px, 14vw, 88px);
+  height: clamp(64px, 14vw, 88px);
+  background: rgba(255,255,255,.12);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: 0 auto 1.25rem;
+  border: 2px solid rgba(255,255,255,.2);
+  animation: floatLogo 4s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.home-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,183,77,.2);
+  border: 1px solid rgba(255,183,77,.4);
+  color: var(--orange-accent);
+  font-size: .78rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: .4rem 1.1rem; border-radius: 2rem;
+  margin-bottom: 1rem; position: relative; z-index: 1;
+}
+.home-hero h1 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  line-height: 1.1; margin-bottom: .85rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,.3);
+  position: relative; z-index: 1;
+}
+.home-hero h1 span { color: var(--orange-accent); }
+.home-hero p {
+  color: rgba(255,255,255,.82); max-width: 480px;
+  margin: 0 auto 1.75rem; font-size: clamp(.88rem, 2vw, 1rem); line-height: 1.7;
+  position: relative; z-index: 1;
+}
+.home-hero-cta {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--orange-accent); color: #fff;
+  font-weight: 700; font-size: .95rem;
+  padding: .85rem 2rem; border-radius: 3rem;
+  box-shadow: 0 8px 24px rgba(255,183,77,.4);
+  transition: var(--transition);
+  position: relative; z-index: 1; cursor: pointer;
+  border: none; font-family: var(--font-body);
+}
+.home-hero-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(255,183,77,.5); }
+.home-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: .85rem; margin-bottom: 1.5rem;
+}
+.home-quick-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.home-quick-card:hover { border-color: var(--green-light); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.home-quick-card .icon { font-size: 1.8rem; margin-bottom: .5rem; }
+.home-quick-card .label { font-size: .78rem; font-weight: 700; color: var(--text-dark); }
+.home-quick-card .desc { font-size: .7rem; color: var(--gray-text); margin-top: .2rem; line-height: 1.4; }
+/* status strip */
+.status-strip {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--green-secondary);
+  flex-wrap: wrap; gap: .75rem;
+}
+.status-strip-left { display: flex; align-items: center; gap: .75rem; }
+.status-dot-wrap {
+  width: 2.5rem; height: 2.5rem;
+  background: var(--green-xlight); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.status-strip h4 { font-size: .92rem; font-weight: 700; color: var(--text-dark); }
+.status-strip p { font-size: .75rem; color: var(--gray-text); }
+.status-active {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: #FFF3E0; color: var(--orange-dark);
+  font-size: .75rem; font-weight: 700;
+  padding: .3rem .85rem; border-radius: 2rem;
+  border: 1px solid #FFE0B2;
+}
+.pulse-dot {
+  width: 7px; height: 7px;
+  background: var(--orange-dark); border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.4; transform:scale(.7); }
+}
+
+/* ============================================================
+   PAGE: DASHBOARD
+============================================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: .5rem;
+  transition: var(--transition);
+  border: 1px solid rgba(46,125,50,.06);
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--green-secondary), var(--green-primary));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.stat-card.orange::before { background: linear-gradient(90deg, var(--orange-accent), var(--orange-dark)); }
+.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.stat-icon {
+  width: 2.8rem; height: 2.8rem;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; background: var(--green-xlight);
+}
+.stat-card.orange .stat-icon { background: #FFF3E0; }
+.stat-label { font-size: .75rem; font-weight: 700; color: var(--gray-text); text-transform: uppercase; letter-spacing: .8px; }
+.stat-value { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; color: var(--green-primary); line-height: 1; font-family: var(--font-display); }
+.stat-card.orange .stat-value { color: var(--orange-dark); }
+.stat-sub { font-size: .78rem; color: var(--gray-text); }
+.progress-bar { height: 6px; background: var(--green-light); border-radius: 3px; overflow: hidden; margin-top: .3rem; }
+.progress-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--green-secondary), var(--green-primary));
+  animation: progressAnim 1.5s ease-out;
+}
+@keyframes progressAnim { from { width: 0; } }
+/* batch list */
+.batch-list-title {
+  font-size: 1rem; font-weight: 700; color: var(--text-dark);
+  margin-bottom: .85rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.batch-cards { display: flex; flex-direction: column; gap: .75rem; }
+.batch-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; gap: 1rem;
+  border: 1px solid var(--gray-mid);
+  transition: var(--transition);
+}
+.batch-card:hover { border-color: var(--green-light); box-shadow: var(--shadow-md); }
+.batch-icon {
+  width: 3rem; height: 3rem;
+  background: var(--green-xlight); border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.batch-body { flex: 1; min-width: 0; }
+.batch-name { font-weight: 700; font-size: .92rem; color: var(--text-dark); }
+.batch-meta { font-size: .75rem; color: var(--gray-text); margin-top: .15rem; }
+.batch-progress { margin-top: .5rem; }
+.batch-progress-bar {
+  height: 5px; background: var(--gray-mid);
+  border-radius: 3px; overflow: hidden;
+}
+.batch-progress-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--green-secondary), var(--green-primary));
+  transition: width .8s ease;
+}
+.batch-progress-fill.orange { background: linear-gradient(90deg, var(--orange-accent), var(--orange-dark)); }
+.batch-pct {
+  font-size: .7rem; color: var(--gray-text); margin-top: .25rem;
+  display: flex; justify-content: space-between;
+}
+.batch-status {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .7rem; font-weight: 700;
+  padding: .25rem .7rem; border-radius: 1rem;
+}
+.batch-status.active { background: #E8F5E9; color: var(--green-primary); }
+.batch-status.done { background: #FFF3E0; color: var(--orange-dark); }
+
+/* ============================================================
+   PAGE: PANDUAN
+============================================================ */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.step-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: flex; gap: 1rem;
+  transition: var(--transition);
+  border: 1px solid var(--gray-mid);
+  box-shadow: var(--shadow-sm);
+}
+.step-card:hover { border-color: var(--green-light); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.step-num {
+  font-size: clamp(2.5rem, 6vw, 3.2rem); font-weight: 900;
+  color: var(--green-light); line-height: 1;
+  font-family: var(--font-display); flex-shrink: 0;
+  width: clamp(2.5rem, 7vw, 3.2rem);
+}
+.step-body { flex: 1; }
+.step-icon { font-size: 1.4rem; margin-bottom: .4rem; }
+.step-body h3 { color: var(--text-dark); font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+.step-body p { color: var(--gray-text); font-size: .85rem; line-height: 1.6; }
+.step-badge {
+  display: inline-block;
+  background: var(--green-xlight); color: var(--green-primary);
+  font-size: .65rem; font-weight: 700; letter-spacing: .8px;
+  text-transform: uppercase; padding: .2rem .7rem;
+  border-radius: 1rem; margin-top: .6rem;
+}
+
+/* ============================================================
+   PAGE: TIMER
+============================================================ */
+.timer-wrap {
+  background: linear-gradient(145deg, #0a3d0f, #1B5E20, #2E7D32);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+.timer-inner-title {
+  color: rgba(255,255,255,.75); font-size: .8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 1.5rem; text-align: center;
+}
+.timer-flex {
+  display: flex; align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  flex-wrap: wrap;
+}
+.circle-wrap {
+  position: relative;
+  width: clamp(160px, 35vw, 220px);
+  height: clamp(160px, 35vw, 220px);
+  flex-shrink: 0;
+}
+.circle-bg {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  border: 4px solid rgba(255,255,255,.15);
+  position: absolute; inset: 0;
+}
+.circle-progress {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--orange-accent) 0%,
+    var(--orange-accent) var(--pct, 72%),
+    rgba(255,255,255,.15) var(--pct, 72%),
+    rgba(255,255,255,.15) 100%
+  );
+  position: absolute; inset: 0;
+}
+.circle-inner {
+  position: absolute; inset: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0a3d0f, #1B5E20);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: .1rem;
+}
+.circle-inner .day-num {
+  font-size: clamp(2rem, 7vw, 3rem); font-weight: 900;
+  color: var(--orange-accent); line-height: 1;
+  font-family: var(--font-display);
+}
+.circle-inner .day-label {
+  font-size: clamp(.6rem, 1.4vw, .75rem);
+  color: rgba(255,255,255,.7); letter-spacing: 1px; text-transform: uppercase;
+}
+.circle-inner .pct { font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: .2rem; }
+.timer-stats { color: #fff; min-width: 200px; }
+.timer-stats h3 { font-size: clamp(1rem, 3vw, 1.4rem); color: #fff; margin-bottom: .85rem; font-family: var(--font-display); }
+.timer-stat {
+  display: flex; align-items: center; gap: .85rem;
+  padding: .75rem .9rem;
+  background: rgba(255,255,255,.08);
+  border-radius: var(--radius-sm); margin-bottom: .5rem;
+  border: 1px solid rgba(255,255,255,.10);
+}
+.timer-stat-icon { font-size: 1.2rem; }
+.timer-stat-label { font-size: .68rem; color: rgba(255,255,255,.6); letter-spacing: .8px; text-transform: uppercase; }
+.timer-stat-val { font-size: 1rem; font-weight: 700; color: #fff; }
+.timer-active-badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: rgba(255,183,77,.2); border: 1px solid rgba(255,183,77,.4);
+  color: var(--orange-accent); font-size: .78rem; font-weight: 700;
+  padding: .5rem 1rem; border-radius: 2rem; margin-top: .6rem;
+}
+/* batch tabs under timer */
+.batch-tabs {
+  display: flex; gap: .5rem; margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+.batch-tab {
+  padding: .5rem 1.1rem; border-radius: 2rem;
+  font-size: .8rem; font-weight: 700; cursor: pointer;
+  border: 1.5px solid var(--gray-mid);
+  background: var(--white); color: var(--gray-text);
+  transition: var(--transition);
+}
+.batch-tab.active {
+  background: var(--green-primary); color: #fff;
+  border-color: var(--green-primary);
+}
+
+/* ============================================================
+   PAGE: CATATAN BAHAN
+============================================================ */
+.ratio-banner {
+  background: linear-gradient(135deg, var(--green-primary), #1B5E20);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  margin-bottom: 1.5rem; flex-wrap: wrap; text-align: center;
+}
+.ratio-item { color: #fff; }
+.ratio-item .num {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 900; font-family: var(--font-display);
+  color: var(--orange-accent);
+}
+.ratio-item .name { font-size: .8rem; opacity: .85; }
+.ratio-sep { font-size: clamp(1rem, 2.5vw, 1.8rem); color: rgba(255,255,255,.4); font-weight: 300; }
+.ingr-form-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); overflow: hidden;
+  border: 1px solid rgba(46,125,50,.08);
+}
+.ingr-form-header {
+  background: linear-gradient(135deg, var(--green-xlight), #dcedc8);
+  padding: 1.1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem;
+  border-bottom: 1px solid var(--green-light);
+}
+.ingr-form-title { display: flex; align-items: center; gap: .65rem; }
+.form-title-icon {
+  width: 2.2rem; height: 2.2rem;
+  background: var(--green-primary); border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.ingr-form-title h3 { color: var(--green-primary); font-size: .95rem; font-weight: 700; }
+.ingr-form-title span { font-size: .73rem; color: var(--gray-text); display: block; }
+.ingr-batch-select {
+  display: flex; align-items: center; gap: .5rem;
+  background: var(--white); border: 1.5px solid var(--green-light);
+  border-radius: var(--radius-sm); padding: .4rem .85rem;
+  font-size: .8rem; color: var(--green-primary); font-weight: 600;
+  cursor: pointer; transition: var(--transition); font-family: var(--font-body);
+}
+.ingr-batch-select:hover { border-color: var(--green-secondary); background: var(--green-xlight); }
+.ingr-form-body { padding: 1.5rem; }
+.batch-info-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1rem; margin-bottom: 1.25rem;
+}
+.form-field { display: flex; flex-direction: column; gap: .4rem; }
+.form-label {
+  font-size: .72rem; font-weight: 700; color: var(--gray-text);
+  text-transform: uppercase; letter-spacing: .8px;
+  display: flex; align-items: center; gap: .4rem;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: .65rem .9rem;
+  border: 1.5px solid var(--gray-mid); border-radius: var(--radius-sm);
+  font-size: .88rem; font-family: var(--font-body);
+  color: var(--text-dark); background: var(--white);
+  transition: var(--transition); outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--green-secondary);
+  box-shadow: 0 0 0 3px rgba(76,175,80,.15);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: #bdbdbd; }
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%232E7D32' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  padding-right: 2.5rem; cursor: pointer;
+}
+.form-textarea { resize: vertical; min-height: 75px; line-height: 1.6; }
+.form-section-divider {
+  display: flex; align-items: center; gap: .75rem;
+  margin: 1.25rem 0 1rem;
+}
+.form-section-divider .div-label {
+  font-size: .72rem; font-weight: 700; color: var(--green-primary);
+  text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+  display: flex; align-items: center; gap: .4rem;
+}
+.form-section-divider::before,
+.form-section-divider::after { content: ''; flex: 1; height: 1px; background: var(--green-light); }
+.bahan-rows { display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1rem; }
+.bahan-row {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto auto;
+  gap: .5rem; align-items: center;
+  background: var(--gray-light); border-radius: var(--radius-sm);
+  padding: .65rem .8rem; border: 1.5px solid transparent;
+  transition: var(--transition);
+}
+.bahan-row:focus-within { border-color: var(--green-light); background: var(--green-xlight); }
+.bahan-row-emoji { font-size: 1.2rem; text-align: center; }
+.bahan-row-qty { display: flex; align-items: center; gap: .3rem; }
+.bahan-row-qty .form-input { width: 4.5rem; padding: .45rem .6rem; font-size: .85rem; text-align: right; }
+.bahan-row-unit { font-size: .72rem; color: var(--gray-text); font-weight: 600; white-space: nowrap; }
+.bahan-type-chip {
+  display: inline-flex; align-items: center;
+  padding: .18rem .6rem; border-radius: 1rem;
+  font-size: .65rem; font-weight: 700; white-space: nowrap;
+}
+.chip-gula { background: #FFF3E0; color: var(--orange-dark); }
+.chip-organik { background: var(--green-xlight); color: var(--green-primary); }
+.chip-air { background: #E3F2FD; color: #1565C0; }
+.chip-lain { background: #F3E5F5; color: #6A1B9A; }
+.add-bahan-row {
+  display: flex; align-items: center; gap: .5rem;
+  width: 100%; padding: .6rem .9rem;
+  border: 1.5px dashed var(--green-light); border-radius: var(--radius-sm);
+  background: transparent; color: var(--green-secondary);
+  font-size: .83rem; font-weight: 600; cursor: pointer;
+  transition: var(--transition); font-family: var(--font-body);
+}
+.add-bahan-row:hover { background: var(--green-xlight); border-color: var(--green-secondary); color: var(--green-primary); }
+.ingr-summary {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: .5rem;
+  margin: 1.1rem 0;
+  padding: 1rem; background: var(--green-xlight);
+  border-radius: var(--radius-sm); border: 1px solid var(--green-light);
+}
+.summary-item { text-align: center; }
+.summary-item .s-val { font-size: clamp(1rem, 2.5vw, 1.35rem); font-weight: 800; color: var(--green-primary); font-family: var(--font-display); }
+.summary-item .s-label { font-size: .65rem; color: var(--gray-text); text-transform: uppercase; letter-spacing: .6px; margin-top: .1rem; }
+.summary-item.orange .s-val { color: var(--orange-dark); }
+.ingr-action-bar {
+  display: flex; align-items: center; gap: .65rem; flex-wrap: wrap;
+  padding-top: 1.1rem; border-top: 1px solid var(--gray-mid); margin-top: 1rem;
+}
+.btn-save {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: linear-gradient(135deg, var(--green-secondary), var(--green-primary));
+  color: #fff; font-weight: 700; font-size: .88rem;
+  padding: .75rem 1.75rem; border-radius: 3rem; border: none;
+  cursor: pointer; font-family: var(--font-body);
+  box-shadow: 0 6px 20px rgba(46,125,50,.3); transition: var(--transition);
+}
+.btn-save:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(46,125,50,.4); }
+.btn-reset, .btn-draft {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-weight: 600; font-size: .85rem; padding: .7rem 1.1rem;
+  border-radius: 3rem; cursor: pointer;
+  font-family: var(--font-body); transition: var(--transition);
+}
+.btn-reset { background: transparent; color: var(--gray-text); border: 1.5px solid var(--gray-mid); }
+.btn-reset:hover { border-color: var(--gray-text); background: var(--gray-light); }
+.btn-draft { background: #FFF3E0; color: var(--orange-dark); border: 1.5px solid #FFE0B2; }
+.btn-draft:hover { background: #FFE0B2; }
+.saved-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 2rem 0 .85rem; flex-wrap: wrap; gap: .5rem;
+}
+.saved-header h3 { color: var(--text-dark); font-size: .95rem; font-weight: 700; }
+.saved-count {
+  background: var(--green-xlight); color: var(--green-primary);
+  font-size: .7rem; font-weight: 700; padding: .2rem .7rem; border-radius: 1rem;
+}
+.saved-list { display: flex; flex-direction: column; gap: .7rem; }
+.saved-item {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--gray-mid); padding: 1.1rem 1.25rem;
+  display: flex; align-items: flex-start; gap: .85rem;
+  transition: var(--transition); box-shadow: var(--shadow-sm);
+}
+.saved-item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.saved-item-icon {
+  width: 2.6rem; height: 2.6rem; background: var(--green-xlight);
+  border-radius: var(--radius-sm); display: flex; align-items: center;
+  justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+}
+.saved-item-body { flex: 1; min-width: 0; }
+.saved-item-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: .5rem;
+  flex-wrap: wrap; margin-bottom: .3rem;
+}
+.saved-item-name { font-weight: 700; color: var(--text-dark); font-size: .9rem; }
+.saved-item-date { font-size: .7rem; color: var(--gray-text); }
+.saved-item-pills { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .35rem; }
+.saved-pill {
+  background: var(--gray-light); color: var(--text-body);
+  font-size: .7rem; padding: .15rem .55rem;
+  border-radius: 1rem; border: 1px solid var(--gray-mid);
+}
+.saved-item-note {
+  font-size: .78rem; color: var(--gray-text); line-height: 1.5;
+  border-left: 3px solid var(--green-light); padding-left: .55rem;
+}
+.saved-item-actions { display: flex; gap: .35rem; flex-shrink: 0; align-self: center; }
+.icon-btn {
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; border: 1px solid var(--gray-mid);
+  background: var(--white); cursor: pointer; transition: var(--transition);
+}
+.icon-btn:hover { background: var(--gray-light); }
+.icon-btn.del:hover { background: #FFEBEE; border-color: #EF9A9A; }
+/* Toast */
+.toast-box {
+  position: fixed;
+  bottom: calc(var(--nav-h) + 1.5rem); left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--green-primary); color: #fff;
+  padding: .8rem 1.5rem; border-radius: 3rem;
+  font-size: .85rem; font-weight: 600;
+  display: flex; align-items: center; gap: .55rem;
+  box-shadow: 0 8px 30px rgba(46,125,50,.4);
+  z-index: 999; opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s; white-space: nowrap;
+}
+.toast-box.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   PAGE: MANFAAT
+============================================================ */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+}
+.benefit-card {
+  background: var(--white); border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 3vw, 1.6rem);
+  transition: var(--transition); border: 1px solid var(--gray-mid);
+  display: flex; flex-direction: column; gap: .55rem;
+  box-shadow: var(--shadow-sm);
+}
+.benefit-card:hover { border-color: var(--green-light); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.benefit-icon {
+  width: 2.8rem; height: 2.8rem;
+  background: linear-gradient(135deg, var(--green-xlight), var(--green-light));
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.benefit-card h3 { color: var(--text-dark); font-size: .92rem; font-weight: 700; }
+.benefit-card p { font-size: .82rem; color: var(--gray-text); line-height: 1.6; }
+
+/* ============================================================
+   PAGE: TIPS SIMPAN
+============================================================ */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.tip-card {
+  background: var(--white); border-radius: var(--radius-md);
+  padding: 1.35rem; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-mid); transition: var(--transition);
+}
+.tip-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.tip-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .75rem; }
+.tip-icon-wrap {
+  width: 2.3rem; height: 2.3rem; border-radius: var(--radius-sm);
+  background: var(--green-xlight);
+  display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+}
+.tip-head h3 { font-size: .9rem; font-weight: 700; color: var(--text-dark); }
+.checklist { display: flex; flex-direction: column; gap: .4rem; }
+.check-item {
+  display: flex; align-items: flex-start; gap: .55rem;
+  font-size: .82rem; color: var(--text-body); line-height: 1.5;
+}
+.check-dot {
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--green-secondary);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: .1rem; font-size: .6rem; color: #fff;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (min-width: 1024px) {
+  .sidebar { display: flex; }
+  .main-content { margin-left: var(--sidebar-w); }
+  .bottom-nav { display: none; }
+  .page-container { padding-bottom: 2rem; }
+  .toast-box { bottom: 2rem; }
+}
+@media (min-width: 1440px) {
+  :root { --sidebar-w: 280px; }
+}
+
+/* Page transition */
+.page.active {
+  animation: pageIn .35s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="toast-box" id="toast">✅ Catatan berhasil disimpan!</div>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR (desktop) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🌿</div>
+      <div class="sidebar-logo-text">
+        <strong>Eco Enzyme</strong>
+        <span>Fermentasi Alami</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a data-page="home"        class="active"><span class="nav-icon">🏠</span> Beranda</a>
+      <a data-page="dashboard">  <span class="nav-icon">📊</span> Dashboard</a>
+      <a data-page="catatan">    <span class="nav-icon">🧪</span> Catatan Bahan</a>
+      <a data-page="timer">      <span class="nav-icon">⏳</span> Timer 90 Hari</a>
+      <a data-page="panduan">    <span class="nav-icon">📋</span> Panduan</a>
+      <a data-page="manfaat">    <span class="nav-icon">✨</span> Manfaat</a>
+      <a data-page="tips">       <span class="nav-icon">💡</span> Tips Simpan</a>
+    </nav>
+    <div class="sidebar-badge">
+      🌱 Eco Enzyme v2.0<br/>Solusi Alami Berkelanjutan
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-brand">
+        <div class="header-brand-icon">🌿</div>
+        <span>Eco Enzyme</span>
+      </div>
+      <div class="header-actions">
+        <div class="header-chip">Hari ke-65</div>
+        <div class="header-chip orange">🔥 Aktif</div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTAINER -->
+    <div class="page-container">
+
+      <!-- ===================== PAGE: BERANDA ===================== -->
+      <div class="page active" id="page-home">
+        <div class="home-hero">
+          <div class="home-hero-logo">🌿</div>
+          <div class="home-hero-eyebrow">🌱 Solusi Alami Terbaik</div>
+          <h1>Eco <span>Enzyme</span><br/>Fermentasi Alami</h1>
+          <p>Ubah sampah organik dapur menjadi cairan serbaguna yang ramah lingkungan untuk bumi yang lebih sehat.</p>
+          <button class="home-hero-cta" onclick="navigate('panduan')">Mulai Sekarang →</button>
+        </div>
+
+        <div class="home-quick-grid">
+          <div class="home-quick-card" onclick="navigate('dashboard')">
+            <div class="icon">📊</div>
+            <div class="label">Dashboard</div>
+            <div class="desc">Pantau statistik fermentasi</div>
+          </div>
+          <div class="home-quick-card" onclick="navigate('catatan')">
+            <div class="icon">🧪</div>
+            <div class="label">Catatan Bahan</div>
+            <div class="desc">Input komposisi bahan</div>
+          </div>
+          <div class="home-quick-card" onclick="navigate('timer')">
+            <div class="icon">⏳</div>
+            <div class="label">Timer 90 Hari</div>
+            <div class="desc">Progres fermentasi aktif</div>
+          </div>
+          <div class="home-quick-card" onclick="navigate('panduan')">
+            <div class="icon">📋</div>
+            <div class="label">Panduan</div>
+            <div class="desc">Langkah pembuatan</div>
+          </div>
+          <div class="home-quick-card" onclick="navigate('manfaat')">
+            <div class="icon">✨</div>
+            <div class="label">Manfaat</div>
+            <div class="desc">Kegunaan eco enzyme</div>
+          </div>
+          <div class="home-quick-card" onclick="navigate('tips')">
+            <div class="icon">💡</div>
+            <div class="label">Tips Simpan</div>
+            <div class="desc">Panduan penyimpanan</div>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <div class="status-strip-left">
+            <div class="status-dot-wrap">🫙</div>
+            <div>
+              <h4>Batch #1 – Campuran Jeruk</h4>
+              <p>Dimulai 5 April 2026 · Wadah 10 Liter</p>
+            </div>
+          </div>
+          <div class="status-active">
+            <div class="pulse-dot"></div>
+            Hari ke-65 · 72% Selesai
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PAGE: DASHBOARD ===================== -->
+      <div class="page" id="page-dashboard">
+        <div class="section-header">
+          <span class="eyebrow">📊 Dashboard</span>
+          <h2>Statistik Fermentasi</h2>
+          <p>Pantau perkembangan batch fermentasi eco enzyme kamu secara real-time.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-label">Hari Fermentasi</div>
+            <div class="stat-value">65</div>
+            <div class="stat-sub">dari 90 hari total</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-label">Progres</div>
+            <div class="stat-value">72%</div>
+            <div class="stat-sub">hampir selesai!</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">🫙</div>
+            <div class="stat-label">Jumlah Batch</div>
+            <div class="stat-value">3</div>
+            <div class="stat-sub">batch aktif berjalan</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">🌟</div>
+            <div class="stat-label">Estimasi Panen</div>
+            <div class="stat-value">25</div>
+            <div class="stat-sub">hari lagi siap panen</div>
+          </div>
+        </div>
+
+        <div class="batch-list-title">🫙 Daftar Batch Aktif</div>
+        <div class="batch-cards">
+          <div class="batch-card">
+            <div class="batch-icon">🍊</div>
+            <div class="batch-body">
+              <div class="batch-name">Batch Jeruk Nipis #1</div>
+              <div class="batch-meta">Mulai: 5 Apr 2026 · 10 Liter</div>
+              <div class="batch-progress">
+                <div class="batch-progress-bar">
+                  <div class="batch-progress-fill" style="width:72%"></div>
+                </div>
+                <div class="batch-pct"><span>72% selesai</span><span>25 hari lagi</span></div>
+              </div>
+            </div>
+            <span class="batch-status active">🟢 Aktif</span>
+          </div>
+          <div class="batch-card">
+            <div class="batch-icon">🍌</div>
+            <div class="batch-body">
+              <div class="batch-name">Batch Pisang Campuran #2</div>
+              <div class="batch-meta">Mulai: 20 Mar 2026 · 5 Liter</div>
+              <div class="batch-progress">
+                <div class="batch-progress-bar">
+                  <div class="batch-progress-fill" style="width:88%"></div>
+                </div>
+                <div class="batch-pct"><span>88% selesai</span><span>11 hari lagi</span></div>
+              </div>
+            </div>
+            <span class="batch-status active">🟢 Aktif</span>
+          </div>
+          <div class="batch-card">
+            <div class="batch-icon">🍇</div>
+            <div class="batch-body">
+              <div class="batch-name">Batch Aneka Buah #3</div>
+              <div class="batch-meta">Mulai: 1 Mei 2026 · 10 Liter</div>
+              <div class="batch-progress">
+                <div class="batch-progress-bar">
+                  <div class="batch-progress-fill orange" style="width:38%"></div>
+                </div>
+                <div class="batch-pct"><span>38% selesai</span><span>56 hari lagi</span></div>
+              </div>
+            </div>
+            <span class="batch-status done">🟡 Baru</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PAGE: PANDUAN ===================== -->
+      <div class="page" id="page-panduan">
+        <div class="section-header">
+          <span class="eyebrow">📋 Panduan</span>
+          <h2>Cara Membuat Eco Enzyme</h2>
+          <p>Ikuti langkah-langkah mudah ini untuk membuat eco enzyme sendiri di rumah.</p>
+        </div>
+        <div class="timeline">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <div class="step-icon">🧴</div>
+              <h3>Siapkan Wadah</h3>
+              <p>Gunakan wadah plastik atau kaca bersih berukuran 5–10 liter. Pastikan memiliki tutup rapat dan tidak bocor.</p>
+              <span class="step-badge">Persiapan</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <div class="step-icon">💧</div>
+              <h3>Tambahkan Air</h3>
+              <p>Tuangkan 10 bagian air bersih (non-klorin) ke dalam wadah. Air hujan atau air yang didiamkan semalam sangat ideal.</p>
+              <span class="step-badge">Bahan Utama</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <div class="step-icon">🍚</div>
+              <h3>Tambah Gula Merah</h3>
+              <p>Masukkan 1 bagian gula merah atau molase. Aduk hingga larut sempurna sebelum menambahkan bahan lainnya.</p>
+              <span class="step-badge">Sumber Energi</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <div class="step-icon">🍊</div>
+              <h3>Masukkan Sampah Organik</h3>
+              <p>Tambahkan 3 bagian kulit buah atau sayuran segar. Potong kecil-kecil agar proses fermentasi lebih optimal.</p>
+              <span class="step-badge">Bahan Organik</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">05</div>
+            <div class="step-body">
+              <div class="step-icon">🔒</div>
+              <h3>Tutup Rapat</h3>
+              <p>Tutup wadah dengan rapat. Simpan di tempat sejuk dan jauh dari sinar matahari langsung. Jangan disimpan di kulkas.</p>
+              <span class="step-badge">Penyimpanan</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">06</div>
+            <div class="step-body">
+              <div class="step-icon">🌟</div>
+              <h3>Tunggu 90 Hari</h3>
+              <p>Aduk seminggu sekali, buka tutupnya sebentar untuk melepas gas. Setelah 90 hari, saring dan eco enzyme siap digunakan!</p>
+              <span class="step-badge">Hasil Akhir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PAGE: TIMER ===================== -->
+      <div class="page" id="page-timer">
+        <div class="section-header">
+          <span class="eyebrow">⏳ Timer</span>
+          <h2>Progress Fermentasi 90 Hari</h2>
+          <p>Pantau seberapa jauh perjalanan fermentasi eco enzyme kamu.</p>
+        </div>
+
+        <div class="batch-tabs">
+          <button class="batch-tab active">🍊 Batch #1 – Jeruk</button>
+          <button class="batch-tab">🍌 Batch #2 – Pisang</button>
+          <button class="batch-tab">🍇 Batch #3 – Aneka</button>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="timer-inner-title">PROGRESS FERMENTASI AKTIF</div>
+          <div class="timer-flex">
+            <div class="circle-wrap">
+              <div class="circle-bg"></div>
+              <div class="circle-progress" style="--pct: 72%"></div>
+              <div class="circle-inner">
+                <div class="day-num">65</div>
+                <div class="day-label">Hari Berjalan</div>
+                <div class="pct">72%</div>
+              </div>
+            </div>
+            <div class="timer-stats">
+              <h3>Batch #1 – Campuran Jeruk</h3>
+              <div class="timer-stat">
+                <div class="timer-stat-icon">📅</div>
+                <div>
+                  <div class="timer-stat-label">Hari Saat Ini</div>
+                  <div class="timer-stat-val">Hari ke-65 dari 90</div>
+                </div>
+              </div>
+              <div class="timer-stat">
+                <div class="timer-stat-icon">⏰</div>
+                <div>
+                  <div class="timer-stat-label">Sisa Hari</div>
+                  <div class="timer-stat-val">25 Hari Lagi</div>
+                </div>
+              </div>
+              <div class="timer-stat">
+                <div class="timer-stat-icon">📊</div>
+                <div>
+                  <div class="timer-stat-label">Persentase Selesai</div>
+                  <div class="timer-stat-val">72% Selesai</div>
+                </div>
+              </div>
+              <div class="timer-stat">
+                <div class="timer-stat-icon">🗓️</div>
+                <div>
+                  <div class="timer-stat-label">Tanggal Mulai</div>
+                  <div class="timer-stat-val">5 April 2026</div>
+                </div>
+              </div>
+              <div class="timer-active-badge">
+                <div class="pulse-dot" style="background:var(--orange-accent)"></div>
+                Fase Fermentasi Aktif
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PAGE: CATATAN BAHAN ===================== -->
+      <div class="page" id="page-catatan">
+        <div class="section-header">
+          <span class="eyebrow">🧪 Catatan Bahan</span>
+          <h2>Input Komposisi Bahan</h2>
+          <p>Catat komposisi bahan eco enzyme kamu. Ikuti rasio 1 : 3 : 10 untuk hasil terbaik.</p>
+        </div>
+
+        <div class="ratio-banner">
+          <div class="ratio-item"><div class="num">1</div><div class="name">Gula Merah</div></div>
+          <div class="ratio-sep">:</div>
+          <div class="ratio-item"><div class="num">3</div><div class="name">Sampah Organik</div></div>
+          <div class="ratio-sep">:</div>
+          <div class="ratio-item"><div class="num">10</div><div class="name">Air Bersih</div></div>
+        </div>
+
+        <div class="ingr-form-card">
+          <div class="ingr-form-header">
+            <div class="ingr-form-title">
+              <div class="form-title-icon">📝</div>
+              <div>
+                <h3>Form Catatan Bahan</h3>
+                <span>Isi semua kolom dengan cermat</span>
+              </div>
+            </div>
+            <button class="ingr-batch-select">🫙 Batch Baru</button>
+          </div>
+          <div class="ingr-form-body">
+            <div class="form-section-divider"><div class="div-label">📋 Informasi Batch</div></div>
+            <div class="batch-info-row">
+              <div class="form-field">
+                <label class="form-label" for="batch-name">🫙 Nama Batch</label>
+                <input class="form-input" id="batch-name" type="text" placeholder="cth: Batch Jeruk #3" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="tgl-mulai">📅 Tanggal Mulai</label>
+                <input class="form-input" id="tgl-mulai" type="date" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vol-wadah">🧴 Volume Wadah</label>
+                <select class="form-select" id="vol-wadah">
+                  <option value="">— Pilih ukuran —</option>
+                  <option>3 Liter</option>
+                  <option>5 Liter</option>
+                  <option selected>10 Liter</option>
+                  <option>15 Liter</option>
+                  <option>20 Liter</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section-divider"><div class="div-label">🧪 Komposisi Bahan</div></div>
+            <div class="bahan-rows">
+              <div class="bahan-row">
+                <div class="bahan-row-emoji">🍬</div>
+                <input class="form-input" type="text" value="Gula Merah / Molase" placeholder="Nama bahan" />
+                <div class="bahan-row-qty">
+                  <input class="form-input" type="number" value="500" min="0" />
+                  <span class="bahan-row-unit">gram</span>
+                </div>
+                <span class="bahan-type-chip chip-gula">Gula</span>
+              </div>
+              <div class="bahan-row">
+                <div class="bahan-row-emoji">🍊</div>
+                <input class="form-input" type="text" value="Kulit Jeruk Nipis" placeholder="Nama bahan" />
+                <div class="bahan-row-qty">
+                  <input class="form-input" type="number" value="900" min="0" />
+                  <span class="bahan-row-unit">gram</span>
+                </div>
+                <span class="bahan-type-chip chip-organik">Organik</span>
+              </div>
+              <div class="bahan-row">
+                <div class="bahan-row-emoji">🍌</div>
+                <input class="form-input" type="text" value="Kulit Pisang Kepok" placeholder="Nama bahan" />
+                <div class="bahan-row-qty">
+                  <input class="form-input" type="number" value="600" min="0" />
+                  <span class="bahan-row-unit">gram</span>
+                </div>
+                <span class="bahan-type-chip chip-organik">Organik</span>
+              </div>
+              <div class="bahan-row">
+                <div class="bahan-row-emoji">🥬</div>
+                <input class="form-input" type="text" value="Sisa Sayuran Dapur" placeholder="Nama bahan" />
+                <div class="bahan-row-qty">
+                  <input class="form-input" type="number" value="450" min="0" />
+                  <span class="bahan-row-unit">gram</span>
+                </div>
+                <span class="bahan-type-chip chip-organik">Organik</span>
+              </div>
+              <div class="bahan-row">
+                <div class="bahan-row-emoji">💧</div>
+                <input class="form-input" type="text" value="Air Sumur / Air Hujan" placeholder="Nama bahan" />
+                <div class="bahan-row-qty">
+                  <input class="form-input" type="number" value="5000" min="0" />
+                  <span class="bahan-row-unit">ml</span>
+                </div>
+                <span class="bahan-type-chip chip-air">Air</span>
+              </div>
+              <div class="bahan-row">
+                <div class="bahan-row-emoji">🌿</div>
+                <input class="form-input" type="text" placeholder="Tambahkan bahan lain…" />
+                <div class="bahan-row-qty">
+                  <input class="form-input" type="number" min="0" placeholder="0" />
+                  <span class="bahan-row-unit">gram</span>
+                </div>
+                <span class="bahan-type-chip chip-lain">Lainnya</span>
+              </div>
+            </div>
+
+            <button class="add-bahan-row">＋ Tambah Bahan Lain</button>
+
+            <div class="ingr-summary">
+              <div class="summary-item">
+                <div class="s-val">1.95 kg</div>
+                <div class="s-label">Total Organik</div>
+              </div>
+              <div class="summary-item orange">
+                <div class="s-val">500 g</div>
+                <div class="s-label">Total Gula</div>
+              </div>
+              <div class="summary-item">
+                <div class="s-val">5 Liter</div>
+                <div class="s-label">Total Air</div>
+              </div>
+            </div>
+
+            <div class="form-section-divider"><div class="div-label">📝 Catatan Tambahan</div></div>
+            <div class="form-field">
+              <label class="form-label" for="catatan-extra">💬 Catatan / Observasi</label>
+              <textarea class="form-textarea" id="catatan-extra" placeholder="cth: Menggunakan gula aren lokal, buah segar dari kebun sendiri…"></textarea>
+            </div>
+
+            <div class="ingr-action-bar">
+              <button class="btn-save" onclick="showToast()">💾 Simpan Catatan</button>
+              <button class="btn-draft">📄 Simpan Draft</button>
+              <button class="btn-reset">🔄 Reset Form</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="saved-header">
+          <h3>📚 Catatan Tersimpan</h3>
+          <span class="saved-count">2 Catatan</span>
+        </div>
+        <div class="saved-list">
+          <div class="saved-item">
+            <div class="saved-item-icon">🍊</div>
+            <div class="saved-item-body">
+              <div class="saved-item-top">
+                <span class="saved-item-name">Batch Jeruk Nipis #1</span>
+                <span class="saved-item-date">5 Apr 2026 · 10 Liter</span>
+              </div>
+              <div class="saved-item-pills">
+                <span class="saved-pill">🍬 Gula Merah 500g</span>
+                <span class="saved-pill">🍊 Kulit Jeruk 1.5kg</span>
+                <span class="saved-pill">💧 Air 5L</span>
+              </div>
+              <div class="saved-item-note">Aroma asam segar. Lapisan putih muncul di hari ke-7, normal.</div>
+            </div>
+            <div class="saved-item-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn del">🗑️</button>
+            </div>
+          </div>
+          <div class="saved-item">
+            <div class="saved-item-icon">🍌</div>
+            <div class="saved-item-body">
+              <div class="saved-item-top">
+                <span class="saved-item-name">Batch Pisang Campuran #2</span>
+                <span class="saved-item-date">20 Mar 2026 · 5 Liter</span>
+              </div>
+              <div class="saved-item-pills">
+                <span class="saved-pill">🍬 Molase 250g</span>
+                <span class="saved-pill">🍌 Kulit Pisang 750g</span>
+                <span class="saved-pill">💧 Air 2.5L</span>
+              </div>
+              <div class="saved-item-note">Sudah dipanen. pH 3.5. Digunakan sebagai pupuk tanaman cabai.</div>
+            </div>
+            <div class="saved-item-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn del">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PAGE: MANFAAT ===================== -->
+      <div class="page" id="page-manfaat">
+        <div class="section-header">
+          <span class="eyebrow">✨ Manfaat</span>
+          <h2>Keajaiban Eco Enzyme</h2>
+          <p>Satu cairan, seribu manfaat. Ramah lingkungan dan serbaguna untuk kehidupan sehari-hari.</p>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card"><div class="benefit-icon">🧹</div><h3>Pembersih Serbaguna</h3><p>Efektif membersihkan lantai, dapur, kamar mandi, dan berbagai permukaan tanpa bahan kimia berbahaya.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">🌱</div><h3>Pupuk Organik Cair</h3><p>Kaya mineral dan enzim yang menyuburkan tanah dan mempercepat pertumbuhan tanaman secara alami.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">🦟</div><h3>Pengusir Hama Alami</h3><p>Mengusir serangga, kutu daun, ulat, dan berbagai hama tanaman tanpa pestisida kimiawi.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">🌊</div><h3>Menjernihkan Air</h3><p>Membantu mengurai polutan di perairan dan saluran air. Baik untuk ekosistem sungai dan danau.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">🗑️</div><h3>Kurangi Sampah</h3><p>Mengubah sampah organik dapur menjadi produk bernilai. Mengurangi beban TPA secara signifikan.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">💆</div><h3>Perawatan Tubuh</h3><p>Dapat digunakan sebagai toner wajah alami, perawatan rambut, dan mengurangi bau badan secara organik.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">🌿</div><h3>Deodoran Ruangan</h3><p>Menetralisir bau tidak sedap di dapur, kamar mandi, dan lemari dengan aroma alami yang segar.</p></div>
+          <div class="benefit-card"><div class="benefit-icon">♻️</div><h3>Ekonomi Sirkular</h3><p>Mendukung gaya hidup zero waste dengan memanfaatkan kembali sumber daya organik yang ada.</p></div>
+        </div>
+      </div>
+
+      <!-- ===================== PAGE: TIPS SIMPAN ===================== -->
+      <div class="page" id="page-tips">
+        <div class="section-header">
+          <span class="eyebrow">💡 Tips</span>
+          <h2>Tips Penyimpanan & Penggunaan</h2>
+          <p>Pastikan eco enzyme kamu tersimpan dengan benar untuk hasil terbaik dan tahan lama.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-head"><div class="tip-icon-wrap">🌡️</div><h3>Suhu & Lokasi Penyimpanan</h3></div>
+            <div class="checklist">
+              <div class="check-item"><div class="check-dot">✓</div> Simpan di suhu ruang antara 25–30°C</div>
+              <div class="check-item"><div class="check-dot">✓</div> Hindari paparan sinar matahari langsung</div>
+              <div class="check-item"><div class="check-dot">✓</div> Jangan disimpan di kulkas selama fermentasi</div>
+              <div class="check-item"><div class="check-dot">✓</div> Setelah jadi, bisa disimpan di tempat sejuk</div>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-head"><div class="tip-icon-wrap">🧴</div><h3>Jenis Wadah yang Tepat</h3></div>
+            <div class="checklist">
+              <div class="check-item"><div class="check-dot">✓</div> Gunakan plastik food grade atau kaca bening</div>
+              <div class="check-item"><div class="check-dot">✓</div> Tutup harus bisa dibuka untuk buang gas</div>
+              <div class="check-item"><div class="check-dot">✓</div> Hindari wadah logam yang bisa berkarat</div>
+              <div class="check-item"><div class="check-dot">✓</div> Cuci bersih wadah sebelum digunakan</div>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-head"><div class="tip-icon-wrap">🔄</div><h3>Perawatan Selama Fermentasi</h3></div>
+            <div class="checklist">
+              <div class="check-item"><div class="check-dot">✓</div> Aduk seminggu sekali dengan pengaduk bersih</div>
+              <div class="check-item"><div class="check-dot">✓</div> Buka tutup sebentar untuk lepas gas berlebih</div>
+              <div class="check-item"><div class="check-dot">✓</div> Catat tanggal mulai dan progres harian</div>
+              <div class="check-item"><div class="check-dot">✓</div> Normal jika ada lapisan putih di permukaan</div>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-head"><div class="tip-icon-wrap">🌟</div><h3>Tanda Eco Enzyme Berhasil</h3></div>
+            <div class="checklist">
+              <div class="check-item"><div class="check-dot">✓</div> Warna coklat keemasan seperti teh gelap</div>
+              <div class="check-item"><div class="check-dot">✓</div> Aroma asam manis yang khas dan segar</div>
+              <div class="check-item"><div class="check-dot">✓</div> pH berkisar antara 3–4 (asam)</div>
+              <div class="check-item"><div class="check-dot">✓</div> Tidak berbau busuk atau menyengat tajam</div>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-head"><div class="tip-icon-wrap">💦</div><h3>Cara Penggunaan Setelah Panen</h3></div>
+            <div class="checklist">
+              <div class="check-item"><div class="check-dot">✓</div> Encerkan 1:100 untuk pembersih lantai</div>
+              <div class="check-item"><div class="check-dot">✓</div> Encerkan 1:500 untuk pupuk tanaman</div>
+              <div class="check-item"><div class="check-dot">✓</div> Simpan dalam botol gelap setelah disaring</div>
+              <div class="check-item"><div class="check-dot">✓</div> Tahan hingga 1–2 tahun jika disimpan benar</div>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-head"><div class="tip-icon-wrap">⚠️</div><h3>Yang Harus Dihindari</h3></div>
+            <div class="checklist">
+              <div class="check-item"><div class="check-dot">✗</div> Jangan tambahkan daging atau produk susu</div>
+              <div class="check-item"><div class="check-dot">✗</div> Hindari bahan yang sudah berjamur berlebihan</div>
+              <div class="check-item"><div class="check-dot">✗</div> Jangan gunakan air berklorin tinggi</div>
+              <div class="check-item"><div class="check-dot">✗</div> Hindari wadah yang pernah terkena bahan kimia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page-container -->
+  </div><!-- end main-content -->
+</div><!-- end app-shell -->
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home">
+    <div class="nav-icon-wrap">🏠</div>
+    <span class="nav-label">Beranda</span>
+  </button>
+  <button class="nav-item" data-page="catatan">
+    <div class="nav-icon-wrap">🧪</div>
+    <span class="nav-label">Catatan</span>
+  </button>
+  <button class="nav-item" data-page="timer">
+    <div class="nav-icon-wrap">⏳</div>
+    <span class="nav-label">Timer</span>
+  </button>
+  <button class="nav-item" data-page="panduan">
+    <div class="nav-icon-wrap">📋</div>
+    <span class="nav-label">Panduan</span>
+  </button>
+  <button class="nav-item" data-page="tips">
+    <div class="nav-icon-wrap">💡</div>
+    <span class="nav-label">Tips</span>
+  </button>
+</nav>
+
+<script>
+  // ── ROUTING ──
+  function navigate(pageId) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // Show target page
+    const target = document.getElementById('page-' + pageId);
+    if (target) {
+      target.classList.add('active');
+      // Scroll to top
+      document.querySelector('.page-container').scrollTop = 0;
+    }
+    // Update sidebar nav
+    document.querySelectorAll('.sidebar-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === pageId);
+    });
+    // Update bottom nav
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(b => {
+      b.classList.toggle('active', b.dataset.page === pageId);
+    });
+  }
+
+  // Sidebar nav clicks
+  document.querySelectorAll('.sidebar-nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      navigate(a.dataset.page);
+    });
+  });
+
+  // Bottom nav clicks
+  document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.page));
+  });
+
+  // Batch tabs (timer page)
+  const batchData = [
+    { label: 'Batch #1 – Campuran Jeruk', pct: 72, day: 65, sisa: 25, mulai: '5 April 2026' },
+    { label: 'Batch #2 – Pisang Campuran', pct: 88, day: 79, sisa: 11, mulai: '20 Maret 2026' },
+    { label: 'Batch #3 – Aneka Buah', pct: 38, day: 34, sisa: 56, mulai: '1 Mei 2026' },
+  ];
+  document.querySelectorAll('.batch-tab').forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.batch-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const d = batchData[i];
+      document.querySelector('.circle-progress').style.setProperty('--pct', d.pct + '%');
+      document.querySelector('.circle-inner .day-num').textContent = d.day;
+      document.querySelector('.circle-inner .pct').textContent = d.pct + '%';
+      const vals = document.querySelectorAll('.timer-stat-val');
+      vals[0].textContent = `Hari ke-${d.day} dari 90`;
+      vals[1].textContent = `${d.sisa} Hari Lagi`;
+      vals[2].textContent = `${d.pct}% Selesai`;
+      vals[3].textContent = d.mulai;
+      document.querySelector('.timer-stats h3').textContent = d.label;
+    });
+  });
+
+  // Toast
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
